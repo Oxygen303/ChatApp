@@ -1,0 +1,27 @@
+#include <QTcpSocket>
+#include <QCoro/QCoroNetwork>
+#include <QMessageBox>        
+#include <QDebug>
+#include "network_manager.h"
+
+NetworkManager::NetworkManager(QObject * parent) : QObject(parent){
+	my_socket = new QTcpSocket(this);
+}
+
+QCoro::Task<void> NetworkManager::sendNetworkMessage(QString host, quint16 port, QString message)
+{
+	qDebug() << "Attempting to connect to" << host << "on port" << port;
+	my_socket.connectToHost(host, port);
+	bool connected = co_await QCoro(my_socket).waitForConnected();
+
+	if(!connected){
+		QMessageBox::critical(this, "Connection Error", "The connection failed " + my_socket.errorString());
+        	co_return;
+	}
+
+	qDebug() << "Connection Successful";
+
+	my_socket.write(message);
+	co_await QCoro(my_socket).waitForDisconnected();
+	QMessageBox::information(this, "Success", "Message sent successfully");
+}
