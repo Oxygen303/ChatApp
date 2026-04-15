@@ -21,7 +21,7 @@ QCoro::Task<void> NetworkManager::sendNetworkMessage(QString host, quint16 port,
 
 	qDebug() << "Connection Successful";
 
-	my_socket.write(message);
-	co_await QCoro(my_socket).waitForDisconnected();
+	my_socket.write(message.toUtf8());
+	co_await QCoro(my_socket).waitForBytesWritten();
 	QMessageBox::information(this, "Success", "Message sent successfully");
 }
