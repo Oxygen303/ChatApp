@@ -1,11 +1,28 @@
 #include "message_manager.h"
+#include <QJsonObject>
+#include <QJsonDocument>
 
-QByteArray MessageManager::createSerialisedMessage(QString type, QString sender, QString payload){
-	QJsonObject messageObject;
-	messageObject["type"] = type;
-	messageObject["sender"] = sender;
-	messageObject["payload"] = payload;
+QByteArray MessageManager::createChatMessage(QString sender, QString text){
+	return buildJSON("chat", sender, text);
+}
 
-	QJsonDocument doc(messageObject);
+QByteArray MessageManager::createLoginMessage(QString username, QString password){
+	return buildJSON("login", username, password);
+}
+
+QByteArray MessageManager::createStatusMessage(QString sender, Qstring statusUpdate){
+	return buildJSON("status", sender, statusUpdate);
+}
+
+QByteArray MessageManager::createLogoutMessage(QString sender){
+	return buildJSON("logout", sender, "User Disconnected");
+}
+
+QByteArray MessageManager::buildJSON(QString type, QString sender, QString payload){
+	QJsonObject JSONobj;
+	JSONobj["type"] = type;
+	JSONobj["sender"] = sender;
+	JSONobj["payload"] = payload;
+	QJsonDocument doc(obj);
 	return doc.toJson(QJsonDocument::Compact);
 }
