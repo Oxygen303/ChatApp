@@ -9,23 +9,23 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    chat.cpp \
-    login.cpp \
-    main.cpp \
-    mainwindow.cpp \
-    settings.cpp
+    client/ui/chat.cpp \
+    client/ui/login.cpp \
+    client/ui/main.cpp \
+    client/ui/mainwindow.cpp \
+    client/ui/settings.cpp
 
 HEADERS += \
-    chat.h \
-    login.h \
-    mainwindow.h \
-    settings.h
+    client/ui/chat.h \
+    client/ui/login.h \
+    client/ui/mainwindow.h \
+    client/ui/settings.h
 
 FORMS += \
-    chat.ui \
-    login.ui \
-    mainwindow.ui \
-    settings.ui
+    client/ui/chat.ui \
+    client/ui/login.ui \
+    client/ui/mainwindow.ui \
+    client/ui/settings.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
