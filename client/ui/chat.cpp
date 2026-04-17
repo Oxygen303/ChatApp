@@ -24,8 +24,3 @@ void Chat::on_Settings_Button_clicked()
 }
 
 
-void Chat::on_Status_Label_linkActivated(const QString &link)
-{
-
-}
-
