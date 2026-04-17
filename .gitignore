@@ -39,3 +39,7 @@
 
 # debug information files
 *.dwo
+
+#Mac specific junk files
+build/
+.qtcreator/
