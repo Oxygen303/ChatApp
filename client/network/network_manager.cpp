@@ -1,8 +1,8 @@
 #include <QTcpSocket>
-#include <QCoro/QCoroNetwork>
 #include <QMessageBox>        
 #include <QDebug>
 #include "network_manager.h"
+#include <QCoro/QCoroNetwork>
 
 NetworkManager::NetworkManager(QObject * parent) : QObject(parent){
 	my_socket = new QTcpSocket(this);

@@ -28,7 +28,10 @@ private slots:
 private:
     Ui::Settings *ui;
     NetworkManager * networkManager;
+    MessageManager * messageManager;
     QString username;
+    QString ip;
+    QString newIP;
 };
 
 #endif // SETTINGS_H

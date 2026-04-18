@@ -2,10 +2,11 @@
 #include "settings.h"
 #include "ui_chat.h"
 
-Chat::Chat(QString username, QWidget *parent)
+Chat::Chat(QString username, QString ip,  QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::Chat)
-    , username(username);
+    , username(username)
+    , ip(ip)
 {
     ui->setupUi(this);
     networkManager = new NetworkManager(this);
@@ -23,7 +24,7 @@ void Chat::on_Settings_Button_clicked()
 {
     hide();
 
-    Settings* s= new Settings(this);
+    Settings* s= new Settings(username, ip, this);
 
     s->show();
 }
