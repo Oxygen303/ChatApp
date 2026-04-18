@@ -8,6 +8,8 @@ Login::Login(QWidget *parent)
     , ui(new Ui::Login)
 {
     ui->setupUi(this);
+    networkManager = new NetworkManager(this);
+    connect(ui -> Connect_Button, &QPushButton::clicked, this, &Login::on_Connect_Button_clicked);
 }
 
 Login::~Login()

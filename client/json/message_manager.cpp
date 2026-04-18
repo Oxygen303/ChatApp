@@ -10,7 +10,7 @@ QByteArray MessageManager::createLoginMessage(QString username, QString password
 	return buildJSON("login", username, password);
 }
 
-QByteArray MessageManager::createStatusMessage(QString sender, Qstring statusUpdate){
+QByteArray MessageManager::createStatusMessage(QString sender, QString statusUpdate){
 	return buildJSON("status", sender, statusUpdate);
 }
 
@@ -23,6 +23,6 @@ QByteArray MessageManager::buildJSON(QString type, QString sender, QString paylo
 	JSONobj["type"] = type;
 	JSONobj["sender"] = sender;
 	JSONobj["payload"] = payload;
-	QJsonDocument doc(obj);
+    QJsonDocument doc(JSONobj);
 	return doc.toJson(QJsonDocument::Compact);
 }
