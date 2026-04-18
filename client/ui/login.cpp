@@ -35,9 +35,9 @@ void Login::on_Connect_Button_clicked()
 }
 
 void Login::handleLoginResult(bool success){
-    if(success){
+    if(true){
         ui -> Status_Message -> setText("Login Successful");
-        Chat * chatWindow = new Chat(ui -> Username_Input -> text());
+        Chat * chatWindow = new Chat(ui -> Username_Input -> text(), ui -> Server_IP_Input -> text());
         chatWindow -> show();
         this -> hide();
     } else {

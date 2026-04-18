@@ -15,7 +15,7 @@ class Chat : public QDialog
     Q_OBJECT
 
 public:
-    explicit Chat(QString username, QWidget *parent = nullptr);
+    explicit Chat(QString username, QString ip, QWidget *parent = nullptr);
     ~Chat();
 
 private slots:
@@ -26,6 +26,7 @@ private slots:
 private:
     Ui::Chat *ui;
     QString username;
+    QString ip;
     NetworkManager * networkManager;
     MessageManager * messageManager;
 };
