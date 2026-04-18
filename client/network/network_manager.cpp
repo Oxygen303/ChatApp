@@ -6,10 +6,16 @@
 
 NetworkManager::NetworkManager(QObject * parent) : QObject(parent){
 	my_socket = new QTcpSocket(this);
+	connect(my_socket, &QTcpSocket::readyRead, this, &NetworkManager:::onReadyRead);
 }
 
-QCoro::Task<void> NetworkManager::sendNetworkMessage(QString host, quint16 port, QString message)
+QCoro::Task<void> NetworkManager::sendNetworkMessage(QString host, quint16 port, QByteArray jsonPayload)
 {
+	if(jsonPayload.isEmpty()){
+		qDebug() << "Message cannot be empty";
+		co_return;
+	}
+
 	qDebug() << "Attempting to connect to" << host << "on port" << port;
 	my_socket.connectToHost(host, port);
 	bool connected = co_await QCoro(my_socket).waitForConnected();
@@ -24,4 +30,21 @@ QCoro::Task<void> NetworkManager::sendNetworkMessage(QString host, quint16 port,
 	my_socket.write(message.toUtf8());
 	co_await QCoro(my_socket).waitForBytesWritten();
 	QMessageBox::information(this, "Success", "Message sent successfully");
+}
+
+void NetworkManager::onReadyRead(){
+	QByteArray data = my_socket.readAll();
+	QJsonDocument doc = QJsonDocument::fromJson(data);
+	if(doc.isNull())
+		return;
+	
+	QJsonObject jsonObj = doc.object();
+	QString type = obj["type"].toString();
+	
+	if(type == "loginResponse"){
+		bool success = obj["success"].toBool();
+		emit loginResult(success);
+	} else if(type == "chatMessage"){
+		QString sender = obj["user"].toString();
+		emit newMessage(sender, text);
 }
