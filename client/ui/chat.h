@@ -2,6 +2,9 @@
 #define CHAT_H
 
 #include <QDialog>
+#include "client/network/network_manager.h"
+#include "client/json/message_manager.h"
+#include "client/ui/settings.h"
 
 namespace Ui {
 class Chat;
@@ -12,14 +15,19 @@ class Chat : public QDialog
     Q_OBJECT
 
 public:
-    explicit Chat(QWidget *parent = nullptr);
+    explicit Chat(QString username, QWidget *parent = nullptr);
     ~Chat();
 
 private slots:
     void on_Settings_Button_clicked();
+    void on_Send_Button_clicked();
+    void handleIncomingMessage(const QString &sender, const QString &message);
 
 private:
     Ui::Chat *ui;
+    QString username;
+    NetworkManager * networkManager;
+    MessageManager * messageManager;
 };
 
 #endif // CHAT_H
