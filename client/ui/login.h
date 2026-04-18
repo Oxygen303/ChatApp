@@ -2,6 +2,7 @@
 #define LOGIN_H
 
 #include <QDialog>
+#include "client/network/network_manager.h"
 
 namespace Ui {
 class Login;
@@ -20,6 +21,7 @@ private slots:
 
 private:
     Ui::Login *ui;
+    NetworkManager * networkManager;
 };
 
 #endif // LOGIN_H
