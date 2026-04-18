@@ -18,8 +18,8 @@
     <rect>
      <x>30</x>
      <y>30</y>
-     <width>104</width>
-     <height>74</height>
+     <width>321</width>
+     <height>151</height>
     </rect>
    </property>
    <property name="html">
@@ -36,21 +36,21 @@ li.checked::marker { content: &quot;\2612&quot;; }
   <widget class="QLineEdit" name="message_typing">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>140</y>
-     <width>113</width>
+     <x>60</x>
+     <y>200</y>
+     <width>131</width>
      <height>21</height>
     </rect>
    </property>
    <property name="text">
-    <string>message typing</string>
+    <string>Type Message Here</string>
    </property>
   </widget>
   <widget class="QPushButton" name="Send_Button">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>180</y>
+     <x>70</x>
+     <y>230</y>
      <width>100</width>
      <height>32</height>
     </rect>
@@ -62,8 +62,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
   <widget class="QLabel" name="Status_Label">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>230</y>
+     <x>80</x>
+     <y>270</y>
      <width>81</width>
      <height>16</height>
     </rect>
@@ -75,8 +75,8 @@ li.checked::marker { content: &quot;\2612&quot;; }
   <widget class="QPushButton" name="Settings_Button">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>260</y>
+     <x>250</x>
+     <y>230</y>
      <width>100</width>
      <height>32</height>
     </rect>

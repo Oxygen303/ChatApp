@@ -3,6 +3,7 @@
 
 #include <QDialog>
 #include "client/network/network_manager.h"
+#include "client/json/message_manager.h"
 
 namespace Ui {
 class Login;
@@ -18,10 +19,12 @@ public:
 
 private slots:
     void on_Connect_Button_clicked();
+    void handleLoginResult(bool success);
 
 private:
     Ui::Login *ui;
     NetworkManager * networkManager;
+    MessageManager * messageManager;
 };
 
 #endif // LOGIN_H

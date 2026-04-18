@@ -9,6 +9,7 @@ Login::Login(QWidget *parent)
 {
     ui->setupUi(this);
     networkManager = new NetworkManager(this);
+    messageManager = new MessageManager(this);
     connect(ui -> Connect_Button, &QPushButton::clicked, this, &Login::on_Connect_Button_clicked);
 }
 
@@ -19,9 +20,27 @@ Login::~Login()
 
 void Login::on_Connect_Button_clicked()
 {
-    hide();
+    QString username = ui -> Username_Input -> text();
+    QString password = ui -> Password_Input -> text();
+    QString ip = ui -> Server_IP_Input -> text();
 
-    Chat* c= new Chat(this);
-    c -> show();
+    if(username.isEmpty() || password.isEmpty() || ip.isEmpty()){
+        ui -> Status_Message -> setText("Fill all fields!");
+        return;
+    }
+
+    QByteArray loginPacket = messageManager -> createLoginMessage(username, password);
+    networkManager -> sendNetworkMessage(ip, 54321, loginPacket);
+    ui -> Status_Message -> setText("Connecting to " + ip + "...");
 }
 
+void Login::handleLoginResult(bool success){
+    if(success){
+        ui -> Status_Message -> setText("Login Successful");
+        Chat * chatWindow = new Chat(ui -> Username_Input -> text());
+        chatWindow -> show();
+        this -> hide();
+    } else {
+        ui -> Status_Message -> setText("Login Failed");
+    }
+}
