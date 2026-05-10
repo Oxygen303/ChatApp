@@ -2,8 +2,8 @@
 #define LOGIN_H
 
 #include <QDialog>
-#include "client/network/network_manager.h"
-#include "client/json/message_manager.h"
+#include "network_manager.h"
+#include "message_manager.h"
 
 namespace Ui {
 class Login;

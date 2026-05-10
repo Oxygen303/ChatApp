@@ -2,9 +2,9 @@
 #define CHAT_H
 
 #include <QDialog>
-#include "client/network/network_manager.h"
-#include "client/json/message_manager.h"
-#include "client/ui/settings.h"
+#include "network_manager.h"
+#include "message_manager.h"
+#include "settings.h"
 
 namespace Ui {
 class Chat;

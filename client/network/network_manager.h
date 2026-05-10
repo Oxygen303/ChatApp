@@ -1,21 +1,25 @@
 #ifndef NETWORK_MANAGER_H
 #define NETWORK_MANAGER_H
+
 #include <QObject>
 #include <QTcpSocket>
-#include <QCoroCore>
+#include <QCoroTask>
 
 class NetworkManager : public QObject {
-	Q_OBJECT
+    Q_OBJECT
 public:
-    void sendNetworkMessage(QString host, quint16 port, QByteArray jsonPayload);
     explicit NetworkManager(QObject *parent = nullptr);
+    QCoro::Task<void> sendNetworkMessage(QString host, quint16 port, QByteArray jsonPayload);
+
 signals:
-	void loginResult(bool success);
-	void newMessage(QString sender, QString content);
+    void newMessage(const QString &sender, const QString &message);
+    void loginResult(bool success, const QString &message);
+
 private slots:
-	void onReadyRead();
+    void onReadyRead();
+
 private:
-	QTcpSocket * my_socket;
+    QTcpSocket *my_socket;
 };
 
 #endif
