@@ -36,8 +36,17 @@ void Settings::on_Connect_Button_clicked()
 
 void Settings::on_Disconnect_Button_clicked()
 {
-    QByteArray leaveMessage = messageManager -> createLogoutMessage(username);
-    networkManager -> sendNetworkMessage(ui -> Server_IP_Input -> text(), 54321, leaveMessage);
-    ui -> Status_Label -> setText(username + "(You) disconnected from IP: " + newIP);
+    QByteArray leaveMessage = messageManager->createLogoutMessage(username);
+    networkManager->sendNetworkMessage(ui->Server_IP_Input->text(), 54321, leaveMessage);
+    ui->Status_Label->setText(username + "(You) disconnected from IP: " + newIP);
+}
+
+void Settings::updateStatus(bool connected)
+{
+    if (connected) {
+        ui->Status_Label->setText("Connected");
+    } else {
+        ui->Status_Label->setText("Disconnected");
+    }
 }
 

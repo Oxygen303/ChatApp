@@ -1,6 +1,7 @@
 #include "chat.h"
 #include "settings.h"
 #include "ui_chat.h"
+#include "login.h";
 
 Chat::Chat(QString username, QString ip,  QWidget *parent)
     : QDialog(parent)
@@ -19,6 +20,11 @@ Chat::~Chat()
 {
     delete ui;
 }
+
+void Chat :: setValues(QString name){
+    ui -> user_label->setText(name);
+}
+
 
 void Chat::on_Settings_Button_clicked()
 {

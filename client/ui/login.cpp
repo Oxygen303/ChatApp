@@ -32,12 +32,15 @@ void Login::on_Connect_Button_clicked()
     QByteArray loginPacket = messageManager -> createLoginMessage(username, password);
     networkManager -> sendNetworkMessage(ip, 54321, loginPacket);
     ui -> Status_Message -> setText("Connecting to " + ip + "...");
+
+
 }
 
 void Login::handleLoginResult(bool success){
     if(true){
         ui -> Status_Message -> setText("Login Successful");
         Chat * chatWindow = new Chat(ui -> Username_Input -> text(), ui -> Server_IP_Input -> text());
+        chatWindow -> setValues ( ui->Username_Input->text() );
         chatWindow -> show();
         this -> hide();
     } else {

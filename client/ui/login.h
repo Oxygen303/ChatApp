@@ -1,5 +1,6 @@
 #ifndef LOGIN_H
 #define LOGIN_H
+#include "chat.h"
 
 #include <QDialog>
 #include "client/network/network_manager.h"
