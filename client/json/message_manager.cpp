@@ -2,6 +2,11 @@
 #include <QJsonObject>
 #include <QJsonDocument>
 
+MessageManager::MessageManager(QObject *parent)
+{
+    Q_UNUSED(parent)
+}
+
 QByteArray MessageManager::createChatMessage(QString sender, QString text){
 	return buildJSON("chat", sender, text);
 }

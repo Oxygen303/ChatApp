@@ -17,6 +17,7 @@ class Chat : public QDialog
 public:
     explicit Chat(QString username, QString ip, QWidget *parent = nullptr);
     ~Chat();
+    void setValues(QString name);
 
 private slots:
     void on_Settings_Button_clicked();
