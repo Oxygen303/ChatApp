@@ -2,6 +2,8 @@
 #define SERVER_LOGIC_H
 
 #include <string>
+#include <boost/asio.hpp>
+#include "server_state.h"
 
 class ServerLogic {
 public:

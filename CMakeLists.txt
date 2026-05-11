@@ -62,11 +62,11 @@ set(SERVER_SOURCES
     server/server_main.cpp
     server/server_logic.cpp
     server/server_logic.h
+    server_state.h
 )
 
 add_executable(ServerApp ${SERVER_SOURCES})
 
-# Server only needs Boost, not Qt/QCoro
 target_link_libraries(ServerApp PRIVATE 
     Boost::boost
 )
