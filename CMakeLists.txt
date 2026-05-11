@@ -1,66 +1,31 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.24)
 
-project(ChatProject VERSION 0.1 LANGUAGES CXX)
-
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTORCC ON)
+project(chat_capstone
+  VERSION 0.1.0
+  LANGUAGES CXX
+)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
-find_package(QCoro6 REQUIRED COMPONENTS Core Network)
-find_package(Boost REQUIRED)
+option(CHAT_ENABLE_TESTS "Build unit tests" ON)
+option(CHAT_ENABLE_DB "Enable SQLite persistence (bonus)" ON)
+option(CHAT_ENABLE_LLM "Enable LLM assistant integration (bonus)" ON)
 
-set(CLIENT_SOURCES
-    client/ui/main.cpp
-    client/ui/mainwindow.cpp
-    client/ui/mainwindow.h
-    client/ui/mainwindow.ui
-    client/network/network_manager.cpp
-    client/network/network_manager.h
-    client/json/message_manager.cpp
-    client/json/message_manager.h
+add_library(chat_warnings INTERFACE)
+target_compile_options(chat_warnings INTERFACE
+  $<$<CXX_COMPILER_ID:Clang,GNU>:-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion>
+  $<$<CXX_COMPILER_ID:MSVC>:/W4>
 )
 
-qt_add_executable(ClientChat
-    MANUAL_FINALIZATION
-    ${CLIENT_SOURCES}
-)
+add_subdirectory(shared)
+add_subdirectory(server)
+add_subdirectory(client)
 
-target_link_libraries(ClientChat PRIVATE
-    Qt6::Widgets
-    Qt6::Network
-    QCoro6::Core
-    QCoro6::Network
-)
+if (CHAT_ENABLE_TESTS)
+  include(CTest)
+  enable_testing()
+  add_subdirectory(tests)
+endif()
 
-target_include_directories(ClientChat PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/client/ui
-    ${CMAKE_CURRENT_SOURCE_DIR}/client/network
-    ${CMAKE_CURRENT_SOURCE_DIR}/client/json
-    ${QCoro6_INCLUDE_DIRS}
-)
-
-qt_finalize_executable(ClientChat)
-
-set(SERVER_SOURCES
-    server/server_main.cpp
-    server/server_logic.cpp
-    server/server_logic.h
-    server/server_state.h
-)
-    
-add_executable(ServerApp ${SERVER_SOURCES})
- 
-target_link_libraries(ServerApp PRIVATE
-    Boost::boost
-)
-    
-target_include_directories(ServerApp PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/server
-)
-
-enable_testing()
-add_subdirectory(tests)
