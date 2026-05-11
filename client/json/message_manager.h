@@ -12,6 +12,8 @@ public:
 	static QByteArray createLoginMessage(QString username, QString password);
 	static QByteArray createStatusMessage(QString sender, QString statusUpdate);
 	static QByteArray createLogoutMessage(QString sender);
+        bool isLoginSuccessful(const QString& jsonResponse);
+        QString getMessageText(const QString& jsonResponse);
 private:
 	static QByteArray buildJSON(QString type, QString sender, QString payload);
 };

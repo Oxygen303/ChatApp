@@ -7,8 +7,7 @@
 
 class ServerLogic {
 public:
-    std::string processMessage(const std::string& rawJson);
-
+    std::string processMessage(const std::string& rawJson, ServerState& state, boost::asio::ip::tcp::socket* sock);
 private:
     std::string getJsonValue(const std::string& json, const std::string& key);
 };
