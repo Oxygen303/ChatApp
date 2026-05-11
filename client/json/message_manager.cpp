@@ -1,46 +1,33 @@
 #include "message_manager.h"
-#include <QJsonObject>
-#include <QJsonDocument>
 
-MessageManager::MessageManager(QObject *parent)
-{
-    Q_UNUSED(parent)
+QString MessageManager::createLoginMessage(const QString &username, const QString &password) {
+    QJsonObject obj;
+    obj["type"] = "login";
+    obj["username"] = username;
+    obj["password"] = password;
+    return QJsonDocument(obj).toJson(QJsonDocument::Compact);
 }
 
-QByteArray MessageManager::createChatMessage(QString sender, QString text){
-	return buildJSON("chat", sender, text);
+QString MessageManager::createChatMessage(const QString &sender, const QString &message) {
+    QJsonObject obj;
+    obj["type"] = "chat";
+    obj["sender"] = sender;
+    obj["message"] = message;
+    return QJsonDocument(obj).toJson(QJsonDocument::Compact);
 }
 
-QByteArray MessageManager::createLoginMessage(QString username, QString password){
-	return buildJSON("login", username, password);
+bool MessageManager::isLoginSuccessful(const QString &jsonResponse) {
+    QJsonDocument doc = QJsonDocument::fromJson(jsonResponse.toUtf8());
+    if (!doc.isObject()) return false;
+    QJsonObject obj = doc.object();
+    return obj.contains("success") && obj["success"].toBool() == true;
 }
 
-QByteArray MessageManager::createStatusMessage(QString sender, QString statusUpdate){
-	return buildJSON("status", sender, statusUpdate);
-}
-
-QByteArray MessageManager::createLogoutMessage(QString sender){
-	return buildJSON("logout", sender, "User Disconnected");
-}
-
-QByteArray MessageManager::buildJSON(QString type, QString sender, QString payload){
-	QJsonObject JSONobj;
-	JSONobj["type"] = type;
-	JSONobj["sender"] = sender;
-	JSONobj["payload"] = payload;
-    QJsonDocument doc(JSONobj);
-	return doc.toJson(QJsonDocument::Compact);
-}
-
-bool MessageManager::isLoginSuccessful(const QString& jsonResponse) {
-    return jsonResponse.contains("\"success\":true");
-}
-
-QString MessageManager::getMessageText(const QString& jsonResponse) {
-    if (jsonResponse.contains("\"message\":\"")) {
-        int start = jsonResponse.indexOf("\"message\":\"") + 11;
-        int end = jsonResponse.indexOf("\"", start);
-        return jsonResponse.mid(start, end - start);
-    }
+QString MessageManager::getMessageText(const QString &jsonResponse) {
+    QJsonDocument doc = QJsonDocument::fromJson(jsonResponse.toUtf8());
+    if (!doc.isObject()) return "";
+    QJsonObject obj = doc.object();
+    if (obj.contains("message")) return obj["message"].toString();
+    if (obj.contains("text")) return obj["text"].toString();
     return "";
 }
