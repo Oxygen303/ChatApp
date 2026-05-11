@@ -31,3 +31,16 @@ QByteArray MessageManager::buildJSON(QString type, QString sender, QString paylo
     QJsonDocument doc(JSONobj);
 	return doc.toJson(QJsonDocument::Compact);
 }
+
+bool MessageManager::isLoginSuccessful(const QString& jsonResponse) {
+    return jsonResponse.contains("\"success\":true");
+}
+
+QString MessageManager::getMessageText(const QString& jsonResponse) {
+    if (jsonResponse.contains("\"message\":\"")) {
+        int start = jsonResponse.indexOf("\"message\":\"") + 11;
+        int end = jsonResponse.indexOf("\"", start);
+        return jsonResponse.mid(start, end - start);
+    }
+    return "";
+}

@@ -51,18 +51,13 @@ target_include_directories(ClientChat PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/client/json
 )
 
-set_target_properties(ClientChat PROPERTIES
-    MACOSX_BUNDLE TRUE   
-    WIN32_EXECUTABLE TRUE
-)
-
 qt_finalize_executable(ClientChat)
 
 set(SERVER_SOURCES
     server/server_main.cpp
     server/server_logic.cpp
     server/server_logic.h
-    server_state.h
+    server/server_state.h
 )
 
 add_executable(ServerApp ${SERVER_SOURCES})
@@ -74,3 +69,6 @@ target_link_libraries(ServerApp PRIVATE
 target_include_directories(ServerApp PRIVATE 
     ${CMAKE_CURRENT_SOURCE_DIR}/server
 )
+
+enable_testing()
+add_subdirectory(tests)
