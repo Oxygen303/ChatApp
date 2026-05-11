@@ -1,24 +1,26 @@
 #ifndef SERVER_STATE_H
 #define SERVER_STATE_H
 
-#include <string>
 #include <map>
+#include <string>
+#include <vector>
 #include <mutex>
 #include <boost/asio.hpp>
 
 using boost::asio::ip::tcp;
 
 struct ServerState {
-    std::map<std::string, tcp::socket*> online_users;
-    
     std::mutex state_mutex;
+    std::map<std::string, void*> online_users;
+    std::vector<std::shared_ptr<tcp::socket>> clients;
 
     void broadcast(const std::string& message) {
         std::lock_guard<std::mutex> lock(state_mutex);
-        for (auto const& [name, socket] : online_users) {
-            try {
-                boost::asio::write(*socket, boost::asio::buffer(message));
-            } catch (...) {
+        std::string formattedMessage = message + "\n";
+        
+        for (auto& socket : clients) {
+            if (socket->is_open()) {
+                boost::asio::write(*socket, boost::asio::buffer(formattedMessage));
             }
         }
     }

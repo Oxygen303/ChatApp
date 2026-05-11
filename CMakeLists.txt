@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(ClientChat VERSION 0.1 LANGUAGES CXX)
+project(ChatProject VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
@@ -18,23 +18,14 @@ set(CLIENT_SOURCES
     client/ui/mainwindow.cpp
     client/ui/mainwindow.h
     client/ui/mainwindow.ui
-    client/ui/chat.cpp
-    client/ui/chat.h
-    client/ui/chat.ui
-    client/ui/login.cpp
-    client/ui/login.h
-    client/ui/login.ui
-    client/ui/settings.cpp
-    client/ui/settings.h
-    client/ui/settings.ui
-    client/network/network_manager.cpp   
+    client/network/network_manager.cpp
     client/network/network_manager.h
     client/json/message_manager.cpp
     client/json/message_manager.h
 )
 
 qt_add_executable(ClientChat
-    MANUAL_FINALIZATION  
+    MANUAL_FINALIZATION
     ${CLIENT_SOURCES}
 )
 
@@ -49,6 +40,7 @@ target_include_directories(ClientChat PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/client/ui
     ${CMAKE_CURRENT_SOURCE_DIR}/client/network
     ${CMAKE_CURRENT_SOURCE_DIR}/client/json
+    ${QCoro6_INCLUDE_DIRS}
 )
 
 qt_finalize_executable(ClientChat)
@@ -59,14 +51,14 @@ set(SERVER_SOURCES
     server/server_logic.h
     server/server_state.h
 )
-
+    
 add_executable(ServerApp ${SERVER_SOURCES})
-
-target_link_libraries(ServerApp PRIVATE 
+ 
+target_link_libraries(ServerApp PRIVATE
     Boost::boost
 )
-
-target_include_directories(ServerApp PRIVATE 
+    
+target_include_directories(ServerApp PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/server
 )
 

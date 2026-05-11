@@ -1,47 +1,63 @@
 #include "network_manager.h"
-#include <QDebug>
-#include <QJsonDocument>
 #include <QJsonObject>
-#include <QMessageBox>
-#include <QCoroNetwork>
+#include <QJsonDocument>
+#include <QDebug>
+#include <QtNetwork/QTcpSocket>
 
-using namespace QCoro;
-
-NetworkManager::NetworkManager(QObject *parent) : QObject(parent) {
-    my_socket = new QTcpSocket(this);
-    connect(my_socket, &QTcpSocket::readyRead, this, &NetworkManager::onReadyRead);
+NetworkManager::NetworkManager(QObject *parent) 
+    : QObject(parent), m_socket(new QTcpSocket(this)) {
+    connect(m_socket, &QTcpSocket::readyRead, this, &NetworkManager::onReadyRead);
+    connect(m_socket, &QTcpSocket::disconnected, this, [this]() {
+        qDebug() << "Disconnected from server.";
+    });
 }
 
-QCoro::Task<void> NetworkManager::sendNetworkMessage(QString host, quint16 port, QByteArray jsonPayload) {
-    if (jsonPayload.isEmpty()) {
-        qDebug() << "Message cannot be empty";
-        co_return;
+void NetworkManager::connectToServer(const QString &host, quint16 port, const QString &user, const QString &pass) {
+    m_username = user;
+    m_socket->connectToHost(host, port);
+
+    if (m_socket->waitForConnected(3000)) {
+        qDebug() << "Connected to" << host;
+        
+        emit loginSuccessful(); // <--- THIS LINE TRIGGERS THE PAGE SWITCH
+    } else {
+        emit loginFailed("Could not connect to server. Is it running?");
     }
+}
 
-    bool connected = co_await qCoro(my_socket).connectToHost(host, port);
+void NetworkManager::sendMessage(const QString &text) {
+    if (m_socket->state() == QAbstractSocket::ConnectedState) {
+        QJsonObject msgObj;
+        msgObj["type"] = "message";
+        msgObj["sender"] = m_username;
+        msgObj["content"] = text;
 
-    if (!connected) {
-        QMessageBox::critical(nullptr, "Connection Error", "The connection failed: " + my_socket->errorString());
-        co_return;
+        sendJson(msgObj);
     }
+}
 
-    my_socket->write(jsonPayload);
-    my_socket->flush();
-
-    QMessageBox::information(nullptr, "Success", "Message sent successfully");
+void NetworkManager::sendJson(const QJsonObject &obj) {
+    QJsonDocument doc(obj);
+    QByteArray data = doc.toJson(QJsonDocument::Compact) + "\n";
+    m_socket->write(data);
 }
 
 void NetworkManager::onReadyRead() {
-    QByteArray data = my_socket->readAll();
-    QJsonDocument doc = QJsonDocument::fromJson(data);
+    while (m_socket->canReadLine()) {
+        QByteArray line = m_socket->readLine().trimmed();
+        QJsonDocument doc = QJsonDocument::fromJson(line);
+        
+        if (doc.isNull()) continue;
 
-    if (doc.isNull() || !doc.isObject()) {
-        return;
+        QJsonObject obj = doc.object();
+        QString type = obj["type"].toString();
+
+        if (type == "login_success") {
+            emit loginSuccessful();
+        } else if (type == "login_failure") {
+            emit loginFailed(obj["reason"].toString());
+        } else if (type == "new_message") {
+            emit messageReceived(obj["sender"].toString(), obj["content"].toString());
+        }
     }
-
-    QJsonObject jsonObj = doc.object();
-    QString sender = jsonObj["sender"].toString();
-    QString message = jsonObj["message"].toString();
-
-    emit newMessage(sender, message);
 }
