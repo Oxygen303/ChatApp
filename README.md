@@ -8,5 +8,5 @@ run server :
 run clinet :
 ./build/client/chat_client
 
-run tests :
+run tests : 
 ctest --test-dir build --output-on-failure
